@@ -1,0 +1,23 @@
+max_jobs: 2
+
+barriers:
+  - group1
+
+jobs:
+  - id: 1
+    command: "sleep 2"
+    dependencies: []
+    barrier: group1
+  - id: 2
+    command: "sleep 5"
+    dependencies: []
+    barrier: group1
+  - id: 3
+    command: "echo Job 3"
+    dependencies: [1]
+  - id: 4
+    command: "echo Job 4"
+    dependencies: [2]
+  - id: 5
+    command: "echo Finished"
+    dependencies: [3, 4]
